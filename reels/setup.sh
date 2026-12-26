@@ -1,16 +1,25 @@
 #!/usr/bin/env bash
 # Installs the reel-making tools into reels/tools/ (gitignored). Safe to re-run.
-# Needs: git, node 20+, ffmpeg 7+, uv. Versions are pinned; bump them here to update.
+# Needs: git, node 20+, ffmpeg 7+, uv. Default: the pinned versions below, which were tested.
+# --latest: the newest version of everything.
 set -euo pipefail
+latest=""
+case "${1:-}" in
+  --latest) latest=1 ;;
+  "") ;;
+  *) echo "usage: setup.sh [--latest]" >&2; exit 2 ;;
+esac
 cd "$(dirname "$0")"
 mkdir -p tools
 cd tools
 
 fetch() { # name, owner/repo, commit
+  local ref=$3
+  [ -z "$latest" ] || ref=HEAD
   [ -d "$1/.git" ] || git init -q "$1"
-  git -C "$1" fetch -q --depth 1 "https://github.com/$2.git" "$3"
-  git -C "$1" checkout -q "$3"
-  echo "ok  $1"
+  git -C "$1" fetch -q --depth 1 "https://github.com/$2.git" "$ref"
+  git -C "$1" checkout -q FETCH_HEAD
+  echo "ok  $1 $(git -C "$1" rev-parse --short HEAD)"
 }
 
 pids=()
@@ -30,11 +39,17 @@ if [ "$(uname)" = Linux ] && ! pkg-config --exists pangocairo cairo 2>/dev/null;
   fi
 fi
 [ -d venv ] || uv venv -q --python 3.13 venv
-uv pip install -q --python venv/bin/python manim==0.22.1 librosa==1.1.0
+if [ -n "$latest" ]; then
+  uv pip install -q --upgrade --python venv/bin/python manim librosa
+else
+  uv pip install -q --python venv/bin/python manim==0.22.1 librosa==1.1.0
+fi
 echo "ok  manim, librosa"
 
 mkdir -p node
 [ -f node/package.json ] || echo '{"private":true}' > node/package.json
+rapier=2.2.0
+[ -z "$latest" ] || rapier=latest
 npm install --prefix node --silent --no-audit --no-fund \
-  @react-three/rapier@2.2.0 @react-three/fiber@9 three react@19 react-dom@19
+  "@react-three/rapier@$rapier" @react-three/fiber@9 three react@19 react-dom@19
 echo "ok  react-three-rapier"

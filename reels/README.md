@@ -1,12 +1,12 @@
 # Reel toolkit
 
-Run `reels/setup.sh` before making a reel. It installs everything except Blender into `reels/tools/` (about 1 GB, not committed).
+Run `reels/setup.sh --latest` before making a reel to get the newest tools. If a new version breaks something, run `reels/setup.sh` for the tested ones. It installs everything except Blender into `reels/tools/` (about 1 GB, not committed).
 
 | Tool | Use it for | Start here |
 |---|---|---|
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Whole films in 99 styles | `tools/lemo-opuscar/AGENTS.md` |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Product/site promos, shot recipes (Remotion) | `tools/video-shotcraft/SKILL.md` |
-| [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 3D scenes in Blender | On a computer with Blender: `uvx mcp-for-blender setup` |
+| [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 3D scenes in Blender | On a computer with Blender: `uvx mcp-for-blender@latest setup` |
 | [manim](https://github.com/ManimCommunity/manim) | Diagrams, animated graphics | `tools/venv/bin/manim` |
 | [pixelfx](https://github.com/patch-gg/pixelfx) | Pixel art effects | `tools/pixelfx/skills/pixelfx/SKILL.md` |
 | [librosa](https://github.com/librosa/librosa) | Finding beats to cut on | `tools/venv/bin/python` |
