@@ -1,4 +1,18 @@
-# Reel toolkit
+# Reels
+
+## From raw footage
+
+Give Claude your clips and a song and ask for a reel. It uses `reel.py`, which finds the action, cuts to the beat, ramps the speed, grades, titles and mixes it into a 1080x1920 file.
+
+- Record at 60 fps or higher. 30 fps footage can't do deep slow motion.
+- 1440p or 4K stays sharper, because a widescreen clip is cropped to vertical.
+- Turn the in-game music off and leave engine sound on.
+- Use a song you have the rights to, or post the no-music version and add the song in Instagram.
+
+The look is set in `brand.json`. The font is Barlow Condensed (SIL Open Font License, in `fonts/`).
+
+## Other tools
+
 
 Run `reels/setup.sh --latest` before making a reel to get the newest tools. If a new version breaks something, run `reels/setup.sh` for the tested ones. It installs everything except Blender into `reels/tools/` (about 1 GB, not committed).
 
