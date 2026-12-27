@@ -1,0 +1,4 @@
+# Scan files are too big for git, and paid ones should not be public
+/scans/
+.venv/
+__pycache__/
